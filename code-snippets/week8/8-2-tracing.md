@@ -17,6 +17,8 @@ ADD --chown=1001 https://github.com/open-telemetry/opentelemetry-java-instrument
             value: {{ include "spring-cubix.fullname" . }}
           - name: OTEL_EXPORTER_OTLP_ENDPOINT
             value: {{ required "OpenTelemetry target URL is required!" .Values.openTelemetry.targetUrl }}
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: grpc
           - name: OTEL_METRICS_EXPORTER
             value: none
 ```

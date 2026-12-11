@@ -26,6 +26,8 @@ The Chart will need additional environment variables:
             value: {{ include "spring-cubix.fullname" . }}
           - name: OTEL_EXPORTER_OTLP_ENDPOINT
             value: {{ required "OpenTelemetry target URL is required!" .Values.openTelemetry.targetUrl }}
+          - name: OTEL_EXPORTER_OTLP_PROTOCOL
+            value: grpc
           - name: OTEL_METRICS_EXPORTER
             value: none
 ```
